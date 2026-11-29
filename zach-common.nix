@@ -12,6 +12,7 @@
     pkgs.hunspellDicts.en_US
 
     pkgs.zathura
+    pkgs.weechat
     pkgs.signal-desktop
     pkgs.protonmail-bridge-gui
     pkgs.proton-vpn
