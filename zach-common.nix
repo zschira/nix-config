@@ -57,6 +57,10 @@
     pkgs.inkscape
     pkgs.gimp
 
+    # CD ripping
+    pkgs.whipper
+    pkgs.picard
+
   ];
   # Fix ssl issues in python
   environment.etc.certfile = {
