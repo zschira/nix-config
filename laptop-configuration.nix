@@ -27,6 +27,31 @@
   # Enable networking
   networking.networkmanager.enable = true;
 
+  # WireGuard client (peer only). Replace the placeholder values below.
+  # Generate the key with:
+  #   umask 077; wg genkey | sudo tee /etc/wireguard/wg0.key | wg pubkey
+  # (file must be root:root, mode 0400; it stays out of the Nix store).
+  # Toggle with: sudo systemctl start|stop wg-quick-wg0
+  networking.wg-quick.interfaces.wg0 = {
+    autostart = false;
+    address = [ "10.10.10.3/32" ];
+    dns = [ "192.168.0.1" ];
+    privateKeyFile = "/etc/wireguard/wg0.key";
+    peers = [
+      {
+        publicKey = "reIZM6BpSl3zUKFiF4FUiwiLn936d1JtZv8+4HU34kM=";
+        endpoint = "vpn.ezhome.casa:51820";
+        allowedIPs = [
+          "0.0.0.0/0"
+          "::/0"
+        ]; # full tunnel; narrow to specific subnets for split tunnel
+        persistentKeepalive = 25;
+      }
+    ];
+  };
+  # Needed for full-tunnel setups so return traffic isn't dropped.
+  networking.firewall.checkReversePath = "loose";
+
   # Set your time zone.
   time.timeZone = "America/New_York";
 
