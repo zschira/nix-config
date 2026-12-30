@@ -39,7 +39,7 @@
     privateKeyFile = "/etc/wireguard/wg0.key";
     peers = [
       {
-        publicKey = "reIZM6BpSl3zUKFiF4FUiwiLn936d1JtZv8+4HU34kM=";
+        publicKey = "CFs6ODiyyMXIWrRKfZMk/0EwhPAHn7E/TCh4ZqDN4gw=";
         endpoint = "vpn.ezhome.casa:51820";
         allowedIPs = [
           "0.0.0.0/0"
